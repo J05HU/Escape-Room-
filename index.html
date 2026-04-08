@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escape Room SST - Academia USIL</title>
+    <meta
+      name="description"
+      content="Escape Room interactivo de Seguridad y Salud en el Trabajo con integracion SCORM 1.2"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-grid"></div>
+
+    <main class="app-shell">
+      <header class="topbar glass">
+        <div class="logo-title-wrap">
+          <div class="logo-box">
+            <img src="assets/logo.png" alt="USIL Logo" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="logo-fallback" style="display: none; font-weight: 900; font-size: 1.5rem; letter-spacing: 2px;">USIL</span>
+          </div>
+          <div class="title-box">
+            <p class="eyebrow">Operacion Especial: Seguridad y Salud</p>
+            <h1>ESCAPE ROOM SST</h1>
+          </div>
+        </div>
+        <div class="status digital-panel">
+          <span id="playerLabel" class="digital-text">Agente: Pendiente</span>
+          <span id="statusLabel" class="digital-text">Estado: En curso</span>
+          <span id="timerLabel" class="digital-timer" aria-live="polite">20:00</span>
+        </div>
+      </header>
+
+      <section id="screen-intro" class="screen glass active" aria-labelledby="intro-title">
+        <h2 id="intro-title">Mision: Operacion Entorno Seguro</h2>
+        <div class="mission-strip">
+          <span class="mission-pill">20 min</span>
+          <span class="mission-pill">3 niveles</span>
+          <span class="mission-pill">1 codigo final</span>
+        </div>
+        <p class="intro-lead">Encuentra pistas, resuelve riesgos y desbloquea la salida.</p>
+
+        <form id="playerForm" class="player-form">
+          <label for="playerNameInput">Nombre y apellido del participante</label>
+          <div class="player-row">
+            <input id="playerNameInput" type="text" maxlength="80" placeholder="Ejemplo: Maria Perez" />
+            <button type="submit" id="startBtn" class="btn btn-primary">Entrar al Escape Room</button>
+          </div>
+          <p id="playerFeedback" class="feedback" aria-live="polite"></p>
+        </form>
+
+        <div class="objective-board" aria-label="Objetivos del juego">
+          <p class="objective-title">Objetivos de mision</p>
+          <div class="objective-track">
+            <article class="objective-node" data-goal="1">
+              <span class="objective-dot"></span>
+              <p>Detectar riesgos ergonomicos</p>
+            </article>
+            <article class="objective-node" data-goal="2">
+              <span class="objective-dot"></span>
+              <p>Tomar decisiones de bienestar</p>
+            </article>
+            <article class="objective-node" data-goal="3">
+              <span class="objective-dot"></span>
+              <p>Completar quiz de seguridad</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="intro-cards">
+          <article class="mini-card">
+            <div class="mini-head">
+              <span class="mini-icon">01</span>
+              <h3>Ergonomia</h3>
+            </div>
+            <p>Detecta 3 errores en escena.</p>
+          </article>
+          <article class="mini-card">
+            <div class="mini-head">
+              <span class="mini-icon">02</span>
+              <h3>Salud mental</h3>
+            </div>
+            <p>Elige mejores decisiones.</p>
+          </article>
+          <article class="mini-card">
+            <div class="mini-head">
+              <span class="mini-icon">03</span>
+              <h3>Seguridad</h3>
+            </div>
+            <p>Supera el quiz de cierre.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="screen-level1" class="screen glass" aria-labelledby="level1-title">
+        <h2 id="level1-title">Nivel 1: Ergonomia</h2>
+        <p class="hint">Marca 3 riesgos reales.</p>
+
+        <article class="ergo-brief">
+          <h3>Centro de Operaciones Ergonomicas</h3>
+          <p>
+            La ergonomia adapta el puesto de trabajo a la persona para prevenir fatiga, dolor y lesiones.
+            En este nivel debes identificar posturas y configuraciones que incrementan el riesgo fisico.
+          </p>
+          <ul class="ergo-points">
+            <li>Monitor a altura visual para evitar flexion cervical constante.</li>
+            <li>Munecas neutras durante teclado y mouse para evitar sobrecarga.</li>
+            <li>Silla con soporte lumbar para proteger la espalda baja.</li>
+          </ul>
+        </article>
+
+        <div class="ergo-scene" role="img" aria-label="Escena de oficina con posibles riesgos ergonomicos">
+          <div class="desk"></div>
+          <div class="monitor"></div>
+          <div class="person"></div>
+          <div class="chair"></div>
+
+          <button class="hotspot" data-spot="monitor-bajo" style="top: 28%; left: 50%">1</button>
+          <button class="hotspot" data-spot="muneca-doblada" style="top: 54%; left: 44%">2</button>
+          <button class="hotspot" data-spot="silla-sin-soporte" style="top: 66%; left: 59%">3</button>
+          <button class="hotspot" data-spot="luz-adecuada" style="top: 22%; left: 71%">4</button>
+          <button class="hotspot" data-spot="distancia-monitor" style="top: 36%; left: 64%">5</button>
+          <button class="hotspot" data-spot="pies-estables" style="top: 78%; left: 52%">6</button>
+        </div>
+
+        <p id="level1Feedback" class="feedback" aria-live="polite">Has marcado 0 de 3 puntos.</p>
+        <div class="actions">
+          <button id="checkLevel1Btn" class="btn btn-primary">Validar respuestas</button>
+        </div>
+      </section>
+
+      <section id="screen-level2" class="screen glass" aria-labelledby="level2-title">
+        <h2 id="level2-title">Nivel 2: Salud mental</h2>
+        <p class="hint">Minijuego: elige acciones saludables para llenar tu barra de equilibrio.</p>
+
+        <div class="mental-meter-wrap">
+          <p>Equilibrio mental</p>
+          <div class="mental-meter">
+            <span id="mentalMeterBar"></span>
+          </div>
+          <p id="mentalMeterText" class="feedback">Progreso: 0%</p>
+        </div>
+
+        <div id="mentalCards" class="mental-cards">
+          <article class="mental-card" data-points="25" data-good="true">
+            <h3>Priorizar tareas</h3>
+            <p>Ordenar urgencias y negociar tiempos realistas.</p>
+          </article>
+          <article class="mental-card" data-points="25" data-good="true">
+            <h3>Pausas activas</h3>
+            <p>Tomar pausas breves para recuperar enfoque y energia.</p>
+          </article>
+          <article class="mental-card" data-points="-20" data-good="false">
+            <h3>Ocultar sobrecarga</h3>
+            <p>No comunicar saturacion y asumir todo en silencio.</p>
+          </article>
+          <article class="mental-card" data-points="25" data-good="true">
+            <h3>Pedir apoyo</h3>
+            <p>Usar canales de soporte y coordinar con el equipo.</p>
+          </article>
+          <article class="mental-card" data-points="-15" data-good="false">
+            <h3>Evitar descanso</h3>
+            <p>Trabajar sin pausas y sostener fatiga constante.</p>
+          </article>
+          <article class="mental-card" data-points="25" data-good="true">
+            <h3>Desconexion digital</h3>
+            <p>Marcar limites de horario para recuperacion mental.</p>
+          </article>
+        </div>
+
+        <p id="mentalFeedback" class="feedback" aria-live="polite"></p>
+
+        <div class="actions">
+          <button id="completeLevel2Btn" class="btn btn-primary" disabled>Ir al Nivel 3</button>
+          <button id="resetLevel2Btn" class="btn btn-option" type="button">Reintentar nivel</button>
+        </div>
+      </section>
+
+      <section id="screen-level3" class="screen glass" aria-labelledby="level3-title">
+        <h2 id="level3-title">Nivel 3: Seguridad laboral</h2>
+        <p class="hint">Minijuego: clasifica cada situacion en 5 rondas. Necesitas 4 aciertos.</p>
+
+        <div class="safety-game">
+          <div class="safety-head">
+            <p id="safetyRound" class="hint">Ronda 1 de 5</p>
+            <p id="safetyScore" class="hint">Aciertos: 0</p>
+          </div>
+
+          <article id="safetyPrompt" class="safety-prompt">
+            Antes de operar una maquina, verificas EPP y condiciones del equipo.
+          </article>
+
+          <div class="safety-actions" id="safetyActions">
+            <button id="safeBtn" class="btn btn-primary" type="button">Accion segura</button>
+            <button id="riskBtn" class="btn btn-option" type="button">Accion de riesgo</button>
+          </div>
+
+          <div class="actions" id="safetyNextActions" style="display: none; margin-top: 1rem;">
+            <button id="continueLevel3Btn" class="btn btn-primary" type="button">Continuar</button>
+            <button id="resetLevel3Btn" class="btn btn-option" type="button" style="display: none;">Reintentar nivel</button>
+          </div>
+
+          <p id="safetyFeedback" class="feedback" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section id="screen-final" class="screen glass" aria-labelledby="final-title">
+        <h2 id="final-title">Panel de salida</h2>
+        <p>Ingresa el codigo final para cerrar la mision.</p>
+        <p id="codesHint" class="hint"></p>
+
+        <form id="finalForm" class="final-form">
+          <label for="finalCodeInput">Codigo final</label>
+          <input id="finalCodeInput" type="text" autocomplete="off" placeholder="Ejemplo: ERGO7-MENTE3-SAFE9" />
+          <button type="submit" class="btn btn-primary">Validar y finalizar</button>
+        </form>
+
+        <p id="finalFeedback" class="feedback" aria-live="polite"></p>
+      </section>
+
+      <section id="screen-success" class="screen glass" aria-labelledby="success-title">
+        <h2 id="success-title">Mision completada</h2>
+        <p>
+          Excelente trabajo. Identificaste riesgos, aplicaste decisiones saludables y validaste protocolos de
+          seguridad.
+        </p>
+        <p class="badge">Estado LMS: COMPLETED</p>
+
+        <section id="certificate" class="certificate" aria-label="Certificado de participacion">
+          <div class="cert-header">
+            <p class="cert-kicker">CERTIFICADO DE PARTICIPACION</p>
+            <p class="cert-edition">Edicion Especial - 28 de abril</p>
+          </div>
+          <h3>Dia Mundial de la Seguridad y Salud en el Trabajo</h3>
+          <p>Se certifica que</p>
+          <p id="certificateName" class="cert-name">Participante</p>
+          <p class="cert-main-text">
+            completo satisfactoriamente el Escape Room de Seguridad y Salud en el Trabajo,
+            demostrando competencias en ergonomia, salud mental y seguridad laboral.
+          </p>
+          <p id="certificateDate" class="cert-date"></p>
+
+          <div class="cert-footer">
+            <div class="cert-sign">
+              <span class="cert-line"></span>
+              <p>Talento y Cultura USIL</p>
+            </div>
+            <div class="cert-seal" aria-hidden="true">
+              <span>USIL</span>
+              <small>SST</small>
+            </div>
+            <div class="cert-sign">
+              <span class="cert-line"></span>
+              <p>Academia USIL</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions success-actions">
+          <button id="printCertificateBtn" class="btn btn-primary">Imprimir certificado (PDF)</button>
+          <button id="restartBtn" class="btn btn-option" type="button">Reiniciar actividad</button>
+        </div>
+      </section>
+
+      <aside id="codeReveal" class="code-reveal" aria-live="polite"></aside>
+    </main>
+
+    <script src="assets/pipwerks.scorm.min.js"></script>
+    <script src="scorm.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
